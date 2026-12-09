@@ -1,7 +1,9 @@
 {
   "name": "Garlic Legends: IDLE RPG",
   "short_name": "Garlic Legends",
+  "id": "./",
   "start_url": "./",
+  "scope": "./",
   "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#1a0f24",
