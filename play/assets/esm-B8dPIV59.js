@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-CxpMM65J.js","./index-D2kY9xy6.js"])))=>i.map(i=>d[i]);
-import{s as e,t}from"./index-D2kY9xy6.js";var n=e(`AppReview`,{web:()=>t(()=>import(`./web-CxpMM65J.js`).then(e=>new e.AppReviewWeb),__vite__mapDeps([0,1]),import.meta.url)});export{n as AppReview};
