@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-CnknoMY3.js","./index-CCoymkVL.js"])))=>i.map(i=>d[i]);
-import{s as e,t}from"./index-CCoymkVL.js";var n=e(`AppReview`,{web:()=>t(()=>import(`./web-CnknoMY3.js`).then(e=>new e.AppReviewWeb),__vite__mapDeps([0,1]),import.meta.url)});export{n as AppReview};
