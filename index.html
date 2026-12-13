@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Garlic Legends: IDLE RPG</title>
     <meta name="description" content="Un ajo cazavampiros contra el Conde Vampiro: RPG idle de fantasía épica para móvil. Combate automático, botín épico, clases, mascotas, clanes y aventuras sin fin." />
-    <meta name="theme-color" content="#140a1f" />
+    <meta name="theme-color" content="#0d0818" />
     <link rel="icon" href="icon.png" />
     <link rel="apple-touch-icon" href="icon.png" />
     <meta property="og:type" content="website" />
@@ -16,190 +16,221 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700;800&family=Cinzel:wght@600;700;800&family=Lilita+One&display=swap" rel="stylesheet" />
+    <link rel="preload" as="image" href="assets/hero-wide.webp" media="(min-width: 900px)" />
+    <link rel="preload" as="image" href="assets/hero-tall.webp" media="(max-width: 899px)" />
     <style>
       :root {
-        --bg: #140a1f;
-        --bg2: #1d1030;
-        --panel: #251638;
-        --panel2: #2f1d47;
-        --line: rgba(255, 211, 92, 0.25);
-        --gold: #ffd35c;
-        --gold2: #ffb627;
-        --purple: #9b5cff;
-        --text: #f2eaf7;
-        --muted: #cfc3dc;
-        --green: #9be38a;
-        --red: #e0413a;
+        --bg: #0d0818;
+        --bg2: #160d27;
+        --panel: #1f1434;
+        --line: rgba(255, 200, 61, 0.28);
+        --gold: #ffc83d;
+        --gold-soft: #ffd36b;
+        --cream: #fff1c2;
+        --text: #f4ead8;
+        --muted: #cbbfd9;
+        --dim: #9c8fb3;
+        --rose: #ffb3c1;
         --discord: #5865f2;
       }
       * { box-sizing: border-box; }
       html { scroll-behavior: smooth; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--text);
-        font-family: 'Alegreya Sans', 'Segoe UI', Roboto, sans-serif;
-        font-size: 18px;
-        line-height: 1.55;
-        overflow-x: hidden;
-      }
+      body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Alegreya Sans', 'Segoe UI', Roboto, sans-serif; font-size: 18px; line-height: 1.55; overflow-x: hidden; }
       img { max-width: 100%; display: block; }
-      a { color: var(--gold); }
+      a { color: var(--gold-soft); }
       .lang-es [data-lang='en'], .lang-en [data-lang='es'] { display: none !important; }
+      .wrap { max-width: 1180px; margin: 0 auto; }
+      .kicker { font-size: 14px; letter-spacing: 3px; font-weight: 800; color: #c9a45a; text-transform: uppercase; }
+      h2 { font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(30px, 4.4vw, 46px); line-height: 1.15; margin: 8px 0 10px; color: var(--gold-soft); text-shadow: 0 3px 0 #2a1405, 0 8px 22px rgba(0, 0, 0, 0.5); }
+      .center { text-align: center; }
+      .lead { color: var(--muted); max-width: 700px; margin: 0 auto 44px; font-size: 20px; }
+      section { padding: 96px 20px; position: relative; }
 
       /* ---------- Cabecera ---------- */
-      header {
-        position: fixed; inset: 0 0 auto 0; z-index: 20; height: 64px; display: flex; align-items: center; gap: 16px;
-        padding: 0 16px; transition: background 0.3s, box-shadow 0.3s;
-      }
-      header.solid { background: rgba(20, 10, 31, 0.92); box-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); }
-      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: 'Cinzel', serif; font-weight: 700; }
-      .brand img { width: 38px; height: 38px; border-radius: 10px; }
-      nav { display: flex; gap: 18px; margin-left: auto; }
-      nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 16px; }
-      nav a:hover { color: var(--gold); }
-      .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+      header { position: fixed; inset: 0 0 auto 0; z-index: 30; height: 64px; display: flex; align-items: center; gap: 16px; padding: 0 20px; transition: background 0.3s, box-shadow 0.3s; }
+      header.solid { background: rgba(13, 8, 24, 0.92); box-shadow: 0 2px 18px rgba(0, 0, 0, 0.5); backdrop-filter: blur(8px); }
+      .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--cream); font-family: 'Cinzel', serif; font-weight: 800; letter-spacing: 1px; }
+      .brand img { width: 36px; height: 36px; border-radius: 10px; }
+      nav { display: flex; gap: 22px; margin-left: auto; }
+      nav a { color: var(--cream); text-decoration: none; font-weight: 700; font-size: 16px; opacity: 0.85; }
+      nav a:hover { opacity: 1; color: var(--gold); }
+      .lang { display: flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: rgba(0, 0, 0, 0.3); }
       .lang button { background: none; border: 0; color: var(--muted); font: inherit; font-weight: 800; font-size: 14px; padding: 6px 12px; cursor: pointer; }
-      .lang button.on { background: var(--gold); color: #2a1600; }
-      @media (max-width: 860px) { nav { display: none; } .lang { margin-left: auto; } }
+      .lang button.on { background: var(--gold); color: #2a1405; }
+      @media (max-width: 900px) { nav { display: none; } .lang { margin-left: auto; } }
 
-      /* ---------- Portada ---------- */
-      /* Ordenador: texto a la izquierda e ilustración a la derecha (el ajo se ve entero); de fondo, la misma ilustración
-         difuminada. Móvil: la ilustración arriba y el texto debajo. */
-      .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 96px 16px 72px; overflow: hidden; }
-      .hero::before {
-        content: ''; position: absolute; inset: -40px; background: url('assets/title.webp') center / cover no-repeat;
-        filter: blur(22px) brightness(0.42) saturate(1.2);
-      }
-      .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 70%, var(--bg) 100%); }
-      .hero-grid { position: relative; z-index: 2; width: 100%; max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
-      .hero-inner { text-align: left; }
-      .hero-inner .buttons { justify-content: flex-start; }
-      .hero-inner .tagline { margin-left: 0; }
-      .hero-art {
-        width: 100%; max-height: 80vh; aspect-ratio: 2 / 3; object-fit: cover; object-position: center 40%; border-radius: 28px;
-        border: 2px solid rgba(255, 211, 92, 0.55); box-shadow: 0 0 0 6px rgba(155, 92, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.6), 0 0 80px rgba(255, 180, 60, 0.25);
-        animation: bob2 6s ease-in-out infinite;
-      }
-      @media (max-width: 900px) {
-        .hero { padding: 72px 0 56px; align-items: flex-start; }
-        .hero-grid { grid-template-columns: 1fr; gap: 0; }
-        .hero-art { order: -1; aspect-ratio: auto; height: 58vh; max-height: none; border-radius: 0; border: 0; box-shadow: none; animation: none;
-          -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%); mask-image: linear-gradient(180deg, #000 70%, transparent 100%); }
-        .hero-inner { text-align: center; padding: 0 16px; margin-top: -54px; }
-        .hero-inner .buttons { justify-content: center; }
-        .hero-inner .tagline { margin-left: auto; }
-      }
-      .logo {
-        font-family: 'Cinzel Decorative', serif; font-weight: 900; font-size: clamp(44px, 9vw, 92px); line-height: 1; margin: 0;
-        background: linear-gradient(180deg, #fff6c9 0%, var(--gold) 45%, #d98a1c 100%); -webkit-background-clip: text; background-clip: text;
-        color: transparent; filter: drop-shadow(0 4px 0 #4a1d0a) drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
-      }
-      .ribbon {
-        display: inline-block; margin: 14px 0 18px; padding: 6px 22px; border-radius: 6px; background: linear-gradient(180deg, #ff5a4e, #b9201a);
-        font-family: 'Cinzel', serif; font-weight: 700; letter-spacing: 4px; font-size: 18px; box-shadow: 0 4px 0 #6e0f0b, 0 8px 20px rgba(0, 0, 0, 0.5);
-      }
-      .tagline { font-size: clamp(19px, 2.6vw, 24px); color: #fff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8); margin: 0 auto 26px; max-width: 620px; }
-      .buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
-      .btn {
-        display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-width: 172px; padding: 14px 22px; border-radius: 16px;
-        font-weight: 800; font-size: 19px; text-decoration: none; color: #fff; border: 0; cursor: pointer; transition: transform 0.15s, filter 0.15s;
-        box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
-      }
+      /* ---------- Botones ---------- */
+      .buttons { display: flex; flex-wrap: wrap; gap: 14px; }
+      .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 26px; border-radius: 16px; font-weight: 800; font-size: 19px; text-decoration: none; color: #fff; border: 0; cursor: pointer; transition: transform 0.15s, filter 0.15s; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35); }
       .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
       .btn svg { width: 24px; height: 24px; flex: none; }
-      .btn-play { background: linear-gradient(180deg, #ffe17a, var(--gold2)); color: #3a1d00; }
-      .btn-store { background: #1e1e26; border: 1px solid #44405a; }
+      .btn-store { background: #16141f; border: 1px solid #4a4560; }
       .btn-store small { display: block; font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1; }
       .btn-store span { text-align: left; line-height: 1.1; }
       .btn-discord { background: var(--discord); }
-      .scroll-hint { position: absolute; bottom: 18px; left: 50%; z-index: 2; transform: translateX(-50%); color: var(--muted); font-size: 26px; animation: bob 1.8s ease-in-out infinite; text-decoration: none; }
+      .btn-gold { background: var(--gold); color: #2a1405; box-shadow: 0 6px 0 #b7791f, 0 14px 30px rgba(255, 180, 40, 0.35); }
+
+      /* ---------- Portada ---------- */
+      .hero { min-height: 100vh; min-height: 100svh; padding: 0; display: flex; align-items: center; overflow: hidden; }
+      .hero picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; }
+      .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 8, 24, 0.88) 0%, rgba(13, 8, 24, 0.55) 38%, rgba(13, 8, 24, 0) 62%), linear-gradient(180deg, rgba(13, 8, 24, 0) 75%, var(--bg) 100%); }
+      .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1180px; margin: 0 auto; padding: 96px 20px 80px; }
+      .hero-copy { max-width: 560px; }
+      .hero-logo { width: min(440px, 80vw); height: auto; margin: 0 0 6px -10px; filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6)); }
+      .hero h1 { font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.15; margin: 0 0 14px; color: var(--cream); text-shadow: 0 4px 24px rgba(0, 0, 0, 0.8); }
+      .hero p { margin: 0 0 28px; font-size: 21px; color: #ece2d0; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8); }
+      .launch { display: inline-block; margin: 0 0 18px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font-weight: 800; background: rgba(0, 0, 0, 0.35); }
+      .scroll-hint { position: absolute; bottom: 22px; left: 50%; z-index: 2; transform: translateX(-50%); color: var(--cream); font-weight: 700; font-size: 16px; text-decoration: none; opacity: 0.85; animation: bob 1.8s ease-in-out infinite; }
       @keyframes bob { 50% { transform: translate(-50%, 8px); } }
-      .spark { position: absolute; z-index: 3; width: 6px; height: 6px; border-radius: 50%; background: #fff7c0; box-shadow: 0 0 12px 3px rgba(255, 211, 92, 0.8); animation: float 7s ease-in-out infinite; opacity: 0; }
-      @keyframes float { 0% { opacity: 0; transform: translateY(20px); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-120px); } }
-
-      /* ---------- Secciones ---------- */
-      section { padding: 88px 16px; position: relative; }
-      section.alt { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 12%, var(--bg2) 88%, var(--bg) 100%); }
-      .wrap { max-width: 1120px; margin: 0 auto; }
-      h2 {
-        font-family: 'Cinzel', serif; font-weight: 700; font-size: clamp(30px, 4.6vw, 46px); text-align: center; margin: 0 0 8px; color: var(--gold);
-        text-shadow: 0 3px 0 #3d1f0a, 0 8px 22px rgba(0, 0, 0, 0.5);
+      @media (max-width: 899px) {
+        /* Móvil: el logotipo arriba, sobre el cielo; el ajo en medio, a la vista; el texto abajo, sobre las rocas */
+        .hero { align-items: stretch; }
+        .hero picture img { object-position: 50% 45%; }
+        .hero::after { background: linear-gradient(180deg, rgba(13, 8, 24, 0.35) 0%, rgba(13, 8, 24, 0) 22%, rgba(13, 8, 24, 0) 52%, rgba(13, 8, 24, 0.8) 72%, var(--bg) 96%); }
+        .hero-inner { padding: 72px 20px 64px; text-align: center; min-height: max(100svh, 980px); display: flex; }
+        .hero-copy { margin: 0 auto; display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .hero-logo { margin: 0 auto auto; width: min(290px, 74vw); }
+        .hero h1 { font-size: 27px; margin-top: 24px; }
+        .hero p { font-size: 18px; margin-bottom: 22px; }
+        .hero .buttons { justify-content: center; }
       }
-      .lead { text-align: center; color: var(--muted); max-width: 680px; margin: 0 auto 44px; font-size: 20px; }
-      .divider { width: 140px; height: 2px; margin: 14px auto 18px; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
-      /* Características */
-      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-      @media (max-width: 900px) { .features { grid-template-columns: repeat(2, 1fr); } }
-      @media (max-width: 580px) { .features { grid-template-columns: 1fr; } }
-      .card {
-        background: linear-gradient(180deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 20px; padding: 22px;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); transition: transform 0.2s, border-color 0.2s;
+      /* ---------- Arranca un ajo ---------- */
+      .pull { background: radial-gradient(ellipse at 70% 40%, rgba(124, 207, 90, 0.12), transparent 60%), var(--bg); }
+      .pull-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: 'copy stage' 'act stage'; column-gap: 40px; align-items: center; }
+      .pull-copy { grid-area: copy; align-self: end; }
+      .pull-act { grid-area: act; align-self: start; }
+      .stage { grid-area: stage; }
+      .pull h2 { font-family: 'Lilita One', 'Cinzel', sans-serif; font-weight: 400; color: #fff; font-size: clamp(42px, 6vw, 72px); line-height: 1; margin: 14px 0 14px; text-shadow: 0 4px 0 #2a1405; }
+      .pull h2 em { font-style: normal; color: var(--gold); }
+      .pill { display: inline-block; padding: 6px 14px; border-radius: 999px; background: rgba(124, 207, 90, 0.15); color: #a8eb8b; font-weight: 800; font-size: 14px; letter-spacing: 1px; text-transform: uppercase; }
+      .pull-copy p { color: var(--muted); font-size: 20px; margin: 0 0 26px; max-width: 520px; }
+      .stage.has .soil { opacity: 0; }
+      .stage > * { pointer-events: none; }
+      .stage .halo { max-height: 100%; aspect-ratio: 1; width: auto; height: 420px; }
+      .pull-btn { font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 26px; padding: 18px 34px; }
+      .pull-btn:disabled { background: #6f6388; color: #2a2238; box-shadow: none; cursor: default; transform: none; }
+      .pull-note { display: block; margin-top: 14px; font-size: 15px; color: var(--dim); }
+      .stage { position: relative; height: 460px; display: flex; align-items: center; justify-content: center; }
+      .stage .halo { position: absolute; width: 420px; height: 420px; max-width: 100%; border-radius: 50%; background: radial-gradient(circle, var(--rc, rgba(124, 207, 90, 0.4)) 0%, transparent 68%); opacity: 0.55; transition: background 0.4s; }
+      .stage .plant { position: relative; width: 280px; transition: transform 0.25s; }
+      .stage .plant.shake { animation: shake 0.45s ease-in-out; }
+      @keyframes shake { 20% { transform: rotate(-8deg); } 40% { transform: rotate(7deg); } 60% { transform: rotate(-5deg); } 80% { transform: rotate(3deg); } }
+      .stage .soil { position: absolute; bottom: 70px; width: 300px; height: 44px; border-radius: 50%; background: #2e1c10; box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.6); }
+      .loot { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; }
+      .loot.on { display: flex; }
+      .loot .beam { position: absolute; top: -20px; bottom: 150px; width: 130px; left: 50%; margin-left: -65px; background: linear-gradient(180deg, transparent, var(--rc)); filter: blur(10px); transform-origin: bottom; animation: beam 0.7s ease-out both; }
+      @keyframes beam { 0% { opacity: 0; transform: scaleY(0.1); } 45% { opacity: 1; } 100% { opacity: 0.8; transform: scaleY(1); } }
+      .loot img { position: relative; width: 230px; height: 230px; object-fit: contain; filter: drop-shadow(0 0 26px var(--rc)); animation: pop 0.6s cubic-bezier(.2, 1.6, .4, 1) both; }
+      @keyframes pop { 0% { transform: scale(0.2) rotate(-25deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+      .loot .name { position: relative; margin-top: 10px; padding: 8px 22px; border-radius: 999px; background: rgba(0, 0, 0, 0.5); border: 2px solid var(--rc); font-family: 'Lilita One', sans-serif; font-size: 30px; color: var(--rc); }
+      .loot .say { position: relative; margin-top: 8px; color: var(--muted); font-size: 17px; }
+      .ladder-title { margin: 70px 0 8px; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: clamp(30px, 4vw, 44px); color: #fff; text-align: center; }
+      .ladder { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px 8px; margin-top: 28px; }
+      .rung { text-align: center; padding: 10px 2px 8px; border-radius: 14px; border: 1px solid rgba(255, 255, 255, 0.06); background: rgba(255, 255, 255, 0.02); transition: transform 0.3s, background 0.3s, border-color 0.3s; }
+      .rung img { width: 72%; aspect-ratio: 1; object-fit: contain; margin: 0 auto 6px; filter: drop-shadow(0 0 10px var(--rc)); }
+      .rung span { display: block; font-weight: 800; font-size: 14px; color: var(--rc); line-height: 1.15; }
+      .rung.got { transform: translateY(-6px); background: rgba(255, 255, 255, 0.08); border-color: var(--rc); }
+      @media (max-width: 899px) {
+        .pull-grid { grid-template-columns: 1fr; grid-template-areas: 'copy' 'stage' 'act'; text-align: center; }
+        .pull-copy p { margin: 0 auto 0; }
+        .stage { height: 340px; }
+        .stage .plant { width: 230px; }
+        .stage .soil { bottom: 56px; width: 250px; }
+        .ladder { grid-template-columns: repeat(5, 1fr); }
       }
-      .card:hover { transform: translateY(-4px); border-color: rgba(255, 211, 92, 0.6); }
-      .feature img { width: 84px; height: 84px; object-fit: contain; margin-bottom: 10px; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); }
-      .feature h3 { font-family: 'Cinzel', serif; margin: 0 0 6px; font-size: 22px; color: #fff; }
-      .feature p { margin: 0; color: var(--muted); }
 
-      /* Capturas */
-      .carousel { position: relative; }
-      .shots { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 22px; scrollbar-width: thin; scrollbar-color: var(--purple) transparent; }
-      .shots img { flex: none; width: 250px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 22px; scroll-snap-align: center; border: 2px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
-      .arrow { position: absolute; top: 45%; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20, 10, 31, 0.85); color: var(--gold); font-size: 24px; cursor: pointer; }
-      .arrow.prev { left: -8px; } .arrow.next { right: -8px; }
-      @media (max-width: 700px) { .arrow { display: none; } .shots img { width: 210px; } }
+      /* ---------- El viaje ---------- */
+      .journey { background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 10%, var(--bg2) 92%, var(--bg) 100%); }
+      .path { position: relative; margin-top: 20px; }
+      .path::before { content: ''; position: absolute; left: 50%; top: 40px; bottom: 120px; border-left: 4px dashed rgba(255, 200, 61, 0.45); }
+      .station { position: relative; display: grid; grid-template-columns: 1fr 120px 1fr; align-items: center; margin-bottom: 72px; }
+      .station .art { position: relative; }
+      .station .art .bg { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 20px; border: 3px solid #c9a45a; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5); }
+      .station .art .boss { position: absolute; bottom: -30px; right: -12px; width: 44%; filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6)); }
+      .station .node { display: flex; flex-direction: column; align-items: center; }
+      .station .node b { width: 48px; height: 48px; border-radius: 50%; background: #2a1d40; border: 3px solid var(--gold); color: var(--gold-soft); font-family: 'Cinzel', serif; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+      .station .node .you { width: 84px; margin-bottom: -4px; animation: hop 2.4s ease-in-out infinite; }
+      .station .node .you-label { margin-top: 6px; font-size: 14px; color: var(--gold-soft); font-weight: 800; white-space: nowrap; }
+      .station.first .node b { background: var(--gold); color: #2a1405; box-shadow: 0 0 0 7px rgba(255, 200, 61, 0.22); }
+      @keyframes hop { 50% { transform: translateY(-8px); } }
+      .station .text h3 { margin: 6px 0 8px; font-family: 'Cinzel', serif; font-weight: 800; font-size: 30px; line-height: 1.15; color: var(--cream); }
+      .station .lands { margin: 0 0 14px; font-size: 16px; color: var(--muted); }
+      .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tag { padding: 6px 13px; border-radius: 999px; font-weight: 700; font-size: 15px; background: rgba(255, 77, 109, 0.14); border: 1px solid rgba(255, 77, 109, 0.5); color: var(--rose); }
+      .tag.trick { background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.18); color: var(--muted); }
+      .station.flip .art { order: 3; }
+      .station.flip .art .boss { right: auto; left: -12px; }
+      .station.flip .text { order: 1; text-align: right; }
+      .station.flip .tags { justify-content: flex-end; }
+      .station.flip .node { order: 2; }
+      .finale { position: relative; border-radius: 28px; overflow: hidden; border: 3px solid #ff4d6d; min-height: 440px; display: flex; align-items: center; }
+      .finale > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .finale::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 8, 24, 0.94) 0%, rgba(13, 8, 24, 0.6) 55%, rgba(13, 8, 24, 0.1) 100%); }
+      .finale .boss { position: absolute; z-index: 2; right: 40px; bottom: 10px; width: min(360px, 34%); filter: drop-shadow(0 0 40px rgba(255, 51, 85, 0.6)); }
+      .finale .copy { position: relative; z-index: 3; max-width: 580px; padding: 48px 52px; }
+      .finale .kicker { color: #ff8fa3; }
+      .finale h3 { margin: 8px 0 10px; font-family: 'Cinzel', serif; font-weight: 800; font-size: clamp(32px, 4vw, 46px); line-height: 1.1; color: var(--cream); }
+      .finale p { margin: 0 0 24px; font-size: 19px; color: #e8dcc6; }
+      @media (max-width: 899px) {
+        .path::before { left: 23px; top: 20px; }
+        .station, .station.flip { grid-template-columns: 50px 1fr; gap: 0 14px; align-items: start; margin-bottom: 56px; }
+        .station .node, .station.flip .node { order: 1; grid-row: 1 / span 2; padding-top: 4px; }
+        .station .node .you { width: 54px; }
+        .station .node .you-label { display: none; }
+        .station .art, .station.flip .art { order: 2; grid-column: 2; margin-bottom: 40px; }
+        .station .text, .station.flip .text { order: 3; grid-column: 2; text-align: left; }
+        .station.flip .tags { justify-content: flex-start; }
+        .station.flip .art .boss { left: auto; right: -8px; }
+        .station .text h3 { font-size: 25px; }
+        .finale { min-height: 0; flex-direction: column; align-items: stretch; }
+        .finale::after { background: linear-gradient(180deg, rgba(13, 8, 24, 0.1) 0%, rgba(13, 8, 24, 0.85) 45%, rgba(13, 8, 24, 0.96) 100%); }
+        .finale .boss { position: relative; right: auto; bottom: auto; width: 62%; margin: 20px auto -10px; }
+        .finale .copy { padding: 8px 22px 30px; text-align: center; }
+        .finale .buttons { justify-content: center; }
+      }
 
-      /* Tráiler */
-      .video { max-width: 380px; margin: 0 auto; }
-      .video video { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 24px; border: 2px solid rgba(255, 211, 92, 0.55); background: #000;
-        box-shadow: 0 0 0 6px rgba(155, 92, 255, 0.18), 0 24px 60px rgba(0, 0, 0, 0.6); }
+      /* ---------- Tráiler y capturas ---------- */
+      .watch-grid { display: grid; grid-template-columns: 340px 1fr; gap: 36px; align-items: center; }
+      .video video { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 24px; border: 2px solid rgba(255, 200, 61, 0.55); background: #000; box-shadow: 0 0 0 6px rgba(155, 92, 255, 0.16), 0 24px 60px rgba(0, 0, 0, 0.6); }
+      .carousel { position: relative; min-width: 0; }
+      .shots { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 8px 4px 20px; scrollbar-width: thin; scrollbar-color: #6a4aa0 transparent; }
+      .shots img { flex: none; width: 220px; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 20px; scroll-snap-align: start; border: 2px solid var(--line); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5); }
+      .arrow { position: absolute; top: 44%; z-index: 3; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(13, 8, 24, 0.88); color: var(--gold); font-size: 24px; cursor: pointer; }
+      .arrow.prev { left: -10px; } .arrow.next { right: -10px; }
+      @media (max-width: 899px) { .watch-grid { grid-template-columns: 1fr; } .video { max-width: 340px; margin: 0 auto; } .arrow { display: none; } .shots img { width: 200px; } }
 
-      /* Mundo */
-      .zones { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
-      @media (max-width: 1000px) { .zones { grid-template-columns: repeat(3, 1fr); } }
-      @media (max-width: 640px) { .zones { grid-template-columns: repeat(2, 1fr); } }
-      .zone { position: relative; border-radius: 18px; overflow: hidden; aspect-ratio: 3 / 4; border: 1px solid var(--line); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45); }
-      .zone > img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
-      .zone:hover > img.bg { transform: scale(1.06); }
-      .zone::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 30%, rgba(14, 6, 22, 0.92) 100%); }
-      .zone .boss { position: absolute; z-index: 2; right: -6px; bottom: 58px; width: 62%; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.7)); }
-      .zone .info { position: absolute; z-index: 3; left: 12px; right: 12px; bottom: 10px; }
-      .zone .num { font-size: 13px; font-weight: 800; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
-      .zone h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 17px; line-height: 1.15; }
-      .zone .bossname { font-size: 14px; color: var(--muted); }
-      .note { text-align: center; color: var(--muted); margin-top: 28px; }
-
-      /* Personajes */
-      .classes { display: grid; gap: 20px; }
-      .class { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; }
-      @media (max-width: 700px) { .class { grid-template-columns: 1fr; text-align: center; } }
-      .class h3 { font-family: 'Cinzel', serif; margin: 0; font-size: 24px; }
-      .class .role { color: var(--muted); font-size: 16px; }
+      /* ---------- Héroes ---------- */
+      .classes { display: grid; gap: 18px; }
+      .class { display: grid; grid-template-columns: 210px 1fr; gap: 18px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 20px; }
+      .class h3 { font-family: 'Cinzel', serif; margin: 0; font-size: 24px; color: var(--cream); }
+      .class .role { color: var(--gold-soft); font-weight: 700; font-size: 16px; }
       .forms { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
-      @media (max-width: 520px) { .forms { grid-template-columns: repeat(3, 1fr); } }
-      .form.sub img { background: radial-gradient(circle at 50% 60%, rgba(255, 211, 92, 0.35), transparent 70%); }
-      .launch { display: inline-block; margin: 4px 0 18px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); font-weight: 800; letter-spacing: 0.5px; background: rgba(0, 0, 0, 0.35); }
       .form { text-align: center; }
-      .form img { width: 100%; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle at 50% 60%, rgba(155, 92, 255, 0.35), transparent 70%); border-radius: 16px; }
+      .form img { width: 100%; aspect-ratio: 1; object-fit: contain; background: radial-gradient(circle at 50% 60%, rgba(155, 92, 255, 0.32), transparent 70%); border-radius: 16px; }
+      .form.sub img { background: radial-gradient(circle at 50% 60%, rgba(255, 200, 61, 0.32), transparent 70%); }
       .form > span { display: block; font-size: 14px; color: var(--muted); line-height: 1.2; margin-top: 4px; }
-      .form .lv { color: var(--gold); font-weight: 800; }
-      .pets { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 36px; }
-      .pet { width: 120px; text-align: center; }
-      .pet img { width: 100px; height: 100px; object-fit: contain; margin: 0 auto; filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.5)); }
-      .pet span { font-size: 14px; color: var(--muted); line-height: 1.2; display: block; }
-      h3.sub { text-align: center; font-family: 'Cinzel', serif; color: #fff; font-size: 26px; margin: 48px 0 0; }
+      .form .lv { color: var(--gold-soft); font-weight: 800; }
+      @media (max-width: 700px) { .class { grid-template-columns: 1fr; text-align: center; } .forms { grid-template-columns: repeat(3, 1fr); } }
 
-      /* Novedades */
+      /* ---------- Cifras ---------- */
+      .numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .num { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px 18px; display: grid; grid-template-columns: 74px 1fr; gap: 14px; align-items: center; }
+      .num img { width: 74px; height: 74px; object-fit: contain; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5)); }
+      .num b { display: block; font-family: 'Lilita One', sans-serif; font-weight: 400; font-size: 40px; line-height: 1; color: var(--gold); }
+      .num span { display: block; font-size: 16px; color: var(--muted); line-height: 1.3; margin-top: 4px; }
+      @media (max-width: 1000px) { .numbers { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px) { .numbers { grid-template-columns: 1fr; gap: 12px; } .num { grid-template-columns: 60px 1fr; padding: 14px 16px; } .num img { width: 60px; height: 60px; } .num b { font-size: 32px; } }
+
+      /* ---------- Novedades y preguntas ---------- */
       .news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-      @media (max-width: 900px) { .news { grid-template-columns: 1fr; } }
-      .news .ver { font-family: 'Cinzel', serif; font-size: 24px; color: var(--gold); margin: 0; }
-      .news .date { color: var(--muted); font-size: 15px; }
+      .news .card { background: var(--panel); border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+      .news .ver { font-family: 'Cinzel', serif; font-weight: 800; font-size: 24px; color: var(--gold-soft); margin: 0; }
+      .news .date { color: var(--dim); font-size: 15px; }
       .news ul { margin: 10px 0 0; padding-left: 20px; }
       .news li { margin: 4px 0; }
-
-      /* Preguntas */
+      @media (max-width: 900px) { .news { grid-template-columns: 1fr; } }
       .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
       details { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 4px 20px; }
       summary { cursor: pointer; font-weight: 800; font-size: 19px; padding: 14px 0; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
@@ -208,22 +239,21 @@
       details[open] summary::after { content: '−'; }
       details p { margin: 0 0 16px; color: var(--muted); }
 
-      /* Llamada final y pie */
-      .cta { text-align: center; padding: 100px 16px; background: radial-gradient(ellipse at 50% 60%, rgba(155, 92, 255, 0.35), transparent 65%), var(--bg); }
-      .cta img { width: 140px; margin: 0 auto 16px; filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.6)); animation: bob2 3s ease-in-out infinite; }
-      @keyframes bob2 { 50% { transform: translateY(-10px); } }
-      footer { border-top: 1px solid var(--line); padding: 36px 16px 48px; text-align: center; color: var(--muted); font-size: 16px; }
+      /* ---------- Pie ---------- */
+      .cta { text-align: center; padding: 90px 20px; background: radial-gradient(ellipse at 50% 60%, rgba(155, 92, 255, 0.3), transparent 65%), var(--bg); }
+      .cta img { width: 130px; margin: 0 auto 14px; animation: hop 3s ease-in-out infinite; }
+      .cta .buttons { justify-content: center; }
+      footer { border-top: 1px solid var(--line); padding: 36px 20px 48px; text-align: center; color: var(--muted); font-size: 16px; }
       footer .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 22px; margin-bottom: 14px; }
       footer a { color: var(--muted); }
-      footer .studio { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--text, #f4f1ff); font-weight: 600; text-decoration: none; }
+      footer .studio { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; color: var(--text); font-weight: 600; text-decoration: none; }
       footer .studio img { width: 40px; height: 40px; }
 
-      /* Aparecer al bajar */
       .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.7s ease, transform 0.7s ease; }
       .reveal.in { opacity: 1; transform: none; }
       @media (prefers-reduced-motion: reduce) {
         .reveal { opacity: 1; transform: none; transition: none; }
-        .spark, .scroll-hint, .cta img { animation: none; }
+        .scroll-hint, .cta img, .station .node .you, .loot img, .loot .beam, .stage .plant.shake { animation: none; }
         html { scroll-behavior: auto; }
       }
     </style>
@@ -232,10 +262,10 @@
     <header id="top">
       <a class="brand" href="#"><img src="icon.png" alt="" />Garlic Legends</a>
       <nav>
+        <a href="#arranca" data-en="Try it">Pruébalo</a>
+        <a href="#viaje" data-en="The journey">El viaje</a>
         <a href="#trailer" data-en="Trailer">Tráiler</a>
-        <a href="#features" data-en="Features">Características</a>
-        <a href="#world" data-en="World">Mundo</a>
-        <a href="#heroes" data-en="Characters">Personajes</a>
+        <a href="#heroes" data-en="Heroes">Héroes</a>
         <a href="#news" data-en="News">Novedades</a>
         <a href="#faq" data-en="FAQ">Preguntas</a>
       </nav>
@@ -247,95 +277,111 @@
 
     <main>
       <section class="hero">
-        <span class="spark" style="left:8%;top:62%;animation-delay:0s"></span><span class="spark" style="left:18%;top:30%;animation-delay:1.6s"></span><span class="spark" style="left:30%;top:75%;animation-delay:3.1s"></span><span class="spark" style="left:46%;top:40%;animation-delay:0.8s"></span><span class="spark" style="left:63%;top:70%;animation-delay:2.4s"></span><span class="spark" style="left:75%;top:28%;animation-delay:4.0s"></span><span class="spark" style="left:86%;top:55%;animation-delay:1.2s"></span><span class="spark" style="left:93%;top:80%;animation-delay:5.2s"></span>
-        <div class="hero-grid">
+        <picture>
+          <source media="(min-width: 900px)" srcset="assets/hero-wide.webp" />
+          <img src="assets/hero-tall.webp" alt="" />
+        </picture>
         <div class="hero-inner">
-          <h1 class="logo">Garlic Legends</h1>
-          <div class="ribbon">IDLE RPG</div>
-          <p class="tagline" data-en="A vampire-hunting garlic against the Vampire Count. Automatic battles, epic loot and endless adventures.">
-            Un ajo cazavampiros contra el Conde Vampiro. Combates automáticos, botín épico y aventuras sin fin.
-          </p>
-          
-          <div class="buttons"><a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.garliclegends.idlerpg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M4 2.5v19l10-9.5z"/><path fill="#60a5fa" d="M4 2.5 14 12l3-2.9z"/><path fill="#f87171" d="M4 21.5 14 12l3 2.9z"/><path fill="#fbbf24" d="m17 9.1 3.4 1.9c.8.5.8 1.5 0 2l-3.4 1.9L14 12z"/></svg><span><small data-en="Get it on">Disponible en</small>Google Play</span></a><a class="btn btn-discord" href="https://discord.gg/Q7ATe9JPTj"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg> Discord</a></div>
+          <div class="hero-copy">
+            <img class="hero-logo" src="assets/logo.webp" alt="Garlic Legends: IDLE RPG" width="440" height="377" />
+            <h1 data-en="One garlic. Forty lands. One Vampire Count.">Un ajo. Cuarenta tierras. Un Conde Vampiro.</h1>
+            <p data-en="Your garlic fights on its own, even while you sleep. You choose its class, its gear and how far it goes.">Tu ajo pelea solo, incluso mientras duermes. Tú eliges su clase, su equipo y hasta dónde llega.</p>
+            
+            <div class="buttons"><a class="btn btn-store" href="https://play.google.com/store/apps/details?id=com.garliclegends.idlerpg" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34d399" d="M4 2.5v19l10-9.5z"/><path fill="#60a5fa" d="M4 2.5 14 12l3-2.9z"/><path fill="#f87171" d="M4 21.5 14 12l3 2.9z"/><path fill="#fbbf24" d="m17 9.1 3.4 1.9c.8.5.8 1.5 0 2l-3.4 1.9L14 12z"/></svg><span><small data-en="Get it on">Disponible en</small>Google Play</span></a><a class="btn btn-discord" href="https://discord.gg/Q7ATe9JPTj"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.5 8 10.5s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg> Discord</a></div>
+          </div>
         </div>
-        <img class="hero-art" src="assets/title.webp" alt="Garlic Legends" />
-        </div>
-        <a class="scroll-hint" href="#features" aria-label="Bajar">⌄</a>
+        <a class="scroll-hint" href="#arranca" data-en="Try it here ↓">Pruébalo aquí ↓</a>
       </section>
 
-      <section class="alt" id="trailer">
+      <section class="pull" id="arranca">
         <div class="wrap">
-          <h2 class="reveal" data-en="Watch the trailer">Mira el tráiler</h2>
-          <div class="divider"></div>
-          <div class="video reveal">
-            <video controls playsinline preload="none" src="assets/trailer-es.mp4" data-src-es="assets/trailer-es.mp4" data-src-en="assets/trailer-en.mp4"
-              poster="assets/trailer-poster-es.jpg" data-poster-es="assets/trailer-poster-es.jpg" data-poster-en="assets/trailer-poster-en.jpg"></video>
+          <div class="pull-grid">
+            <div class="pull-copy">
+              <span class="pill" data-en="Try it right here">Pruébalo aquí mismo</span>
+              <h2><span data-en="Pull a garlic.">Arranca un ajo.</span><br /><em data-en="What will you get?">¿Qué te tocará?</em></h2>
+              <p data-en="In Garlic Legends every garlic from your Garden drops a piece of gear. There are 20 rarities, from Common to Supreme. You have 3 garlic to try your luck.">En Garlic Legends cada ajo de tu Huerto trae una pieza de equipo. Hay 20 rarezas, de Común a Suprema. Tienes 3 ajos para probar suerte.</p>
+            </div>
+            <div class="pull-act">
+              <button type="button" class="btn btn-gold pull-btn" id="pullBtn">¡Arranca un ajo! · 3</button>
+              <small class="pull-note" data-en="Demo for fun: in the game your luck grows with your Garden.">Demostración: en el juego tu suerte crece con el Huerto.</small>
+            </div>
+            <div class="stage" id="stage" aria-live="polite">
+              <div class="halo"></div>
+              <div class="soil"></div>
+              <img class="plant" id="plant" src="assets/garlic_plant.webp" alt="" />
+              <div class="loot" id="loot"><div class="beam"></div><img id="lootImg" alt="" /><div class="name" id="lootName"></div><div class="say" id="lootSay"></div></div>
+            </div>
+          </div>
+          <h3 class="ladder-title reveal" data-en="20 rarities. How high will you climb?">20 rarezas. ¿Hasta dónde subirás?</h3>
+          <p class="lead center reveal" data-en="Each step shines brighter. The top ones are only seen by the most patient.">Cada escalón brilla más. Las de arriba solo las ven los más constantes.</p>
+          <div class="ladder reveal" id="ladder"><div class="rung" style="--rc:#c9c3cf"><img src="assets/w_common.webp" alt="" loading="lazy" /><span data-en="Common">Común</span></div><div class="rung" style="--rc:#7ccf5a"><img src="assets/w_rare.webp" alt="" loading="lazy" /><span data-en="Rare">Rara</span></div><div class="rung" style="--rc:#4fa3ff"><img src="assets/w_veryRare.webp" alt="" loading="lazy" /><span data-en="Very rare">Muy rara</span></div><div class="rung" style="--rc:#b35cff"><img src="assets/w_epic.webp" alt="" loading="lazy" /><span data-en="Epic">Épica</span></div><div class="rung" style="--rc:#ffb627"><img src="assets/w_legendary.webp" alt="" loading="lazy" /><span data-en="Legendary">Legendaria</span></div><div class="rung" style="--rc:#ff4d6d"><img src="assets/w_mythic.webp" alt="" loading="lazy" /><span data-en="Mythic">Mítica</span></div><div class="rung" style="--rc:#3ff5e6"><img src="assets/w_majestic.webp" alt="" loading="lazy" /><span data-en="Majestic">Majestuosa</span></div><div class="rung" style="--rc:#fff1a8"><img src="assets/w_celestial.webp" alt="" loading="lazy" /><span data-en="Celestial">Celestial</span></div><div class="rung" style="--rc:#ff5ce1"><img src="assets/w_eternal.webp" alt="" loading="lazy" /><span data-en="Eternal">Eterna</span></div><div class="rung" style="--rc:#ffffff"><img src="assets/w_primordial.webp" alt="" loading="lazy" /><span data-en="Primordial">Primigenia</span></div><div class="rung" style="--rc:#ffa8d8"><img src="assets/w_divine.webp" alt="" loading="lazy" /><span data-en="Divine">Divina</span></div><div class="rung" style="--rc:#5b6cff"><img src="assets/w_astral.webp" alt="" loading="lazy" /><span data-en="Astral">Astral</span></div><div class="rung" style="--rc:#b6ff3b"><img src="assets/w_cosmic.webp" alt="" loading="lazy" /><span data-en="Cosmic">Cósmica</span></div><div class="rung" style="--rc:#ff6f4f"><img src="assets/w_infinite.webp" alt="" loading="lazy" /><span data-en="Infinite">Infinita</span></div><div class="rung" style="--rc:#ffd700"><img src="assets/w_absolute.webp" alt="" loading="lazy" /><span data-en="Absolute">Absoluta</span></div><div class="rung" style="--rc:#c084ff"><img src="assets/w_transcendent.webp" alt="" loading="lazy" /><span data-en="Transcendent">Trascendente</span></div><div class="rung" style="--rc:#4cc9ff"><img src="assets/w_empyrean.webp" alt="" loading="lazy" /><span data-en="Empyrean">Empírea</span></div><div class="rung" style="--rc:#5dff8a"><img src="assets/w_genesis.webp" alt="" loading="lazy" /><span data-en="Genesis">Génesis</span></div><div class="rung" style="--rc:#ff3355"><img src="assets/w_omega.webp" alt="" loading="lazy" /><span data-en="Omega">Omega</span></div><div class="rung" style="--rc:#ff9a1f"><img src="assets/w_supreme.webp" alt="" loading="lazy" /><span data-en="Supreme">Suprema</span></div></div>
+        </div>
+      </section>
+
+      <section class="journey" id="viaje">
+        <div class="wrap">
+          <div class="center">
+            <div class="kicker reveal" data-en="Map of the journey">Mapa del viaje</div>
+            <h2 class="reveal" data-en="Eight chapters to the Dark Garlic">Ocho capítulos hasta el Ajo Oscuro</h2>
+            <p class="lead reveal" data-en="400 stages and 40 bosses with their own tricks. And when you reach the end… the legend starts again, harder.">400 etapas y 40 jefes con sus propios trucos. Y cuando llegas al final… la leyenda vuelve a empezar, más difícil.</p>
+          </div>
+          <div class="path"><div class="station reveal first"><div class="art"><img class="bg" src="assets/ch_castillo.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_countVampire.webp" alt="" loading="lazy" /></div><div class="node"><img class="you" src="assets/hero.webp" alt="" /><b>I</b><span class="you-label" data-en="You start here">Empiezas aquí</span></div><div class="text"><div class="kicker"><span data-en="Chapter I · Stages 1–50">Capítulo I · Etapas 1–50</span></div><h3 data-en="The Count&#x27;s Castle">Castillo del Conde</h3><p class="lands" data-en="Enchanted Forest · Golden Desert · Lost Jungle · Frozen Peaks · The Count&#x27;s Castle">Bosque Encantado · Desierto Dorado · Jungla Perdida · Montañas Heladas · Castillo del Conde</p><div class="tags"><span class="tag" data-en="☠ Vampire Count">☠ Conde Vampiro</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span></div></div></div><div class="station reveal flip"><div class="art"><img class="bg" src="assets/ch_luna.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_nightQueen.webp" alt="" loading="lazy" /></div><div class="node"><b>II</b></div><div class="text"><div class="kicker"><span data-en="Chapter II · Stages 51–100">Capítulo II · Etapas 51–100</span></div><h3 data-en="Black Moon Kingdom">Reino de la Luna Negra</h3><p class="lands" data-en="Misty Swamp · Ghost Ship Isles · Blazing Volcano · City in the Clouds · Black Moon Kingdom">Pantano Brumoso · Islas del Barco Fantasma · Volcán Ardiente · Ciudad en las Nubes · Reino de la Luna Negra</p><div class="tags"><span class="tag" data-en="☠ Queen of the Night">☠ Reina de la Noche</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span><span class="tag trick" data-en="Life steal">Roba vida</span></div></div></div><div class="station reveal"><div class="art"><img class="bg" src="assets/ch_eclipse.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_eclipseLord.webp" alt="" loading="lazy" /></div><div class="node"><b>III</b></div><div class="text"><div class="kicker"><span data-en="Chapter III · Stages 101–150">Capítulo III · Etapas 101–150</span></div><h3 data-en="Eclipse Kingdom">Reino del Eclipse</h3><p class="lands" data-en="Crystal Desert · Giant Mushroom Jungle · Sea Abyss · Clockwork City · Eclipse Kingdom">Desierto de Cristal · Selva de Hongos Gigantes · Abismo Marino · Ciudad de los Relojes · Reino del Eclipse</p><div class="tags"><span class="tag" data-en="☠ Lord of the Eclipse">☠ Señor del Eclipse</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span><span class="tag trick" data-en="Shield">Escudo</span></div></div></div><div class="station reveal flip"><div class="art"><img class="bg" src="assets/ch_nigromante.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_archNecromancer.webp" alt="" loading="lazy" /></div><div class="node"><b>IV</b></div><div class="text"><div class="kicker"><span data-en="Chapter IV · Stages 151–200">Capítulo IV · Etapas 151–200</span></div><h3 data-en="Necromancer&#x27;s Tower">Torre del Nigromante</h3><p class="lands" data-en="Meadow of the Sleeping Giants · Singing Crystal Caves · Firefly Marsh · Forgotten Catacombs · Necromancer&#x27;s Tower">Pradera de los Gigantes Dormidos · Cuevas de Cristal Cantor · Ciénaga de las Luciérnagas · Catacumbas Olvidadas · Torre del Nigromante</p><div class="tags"><span class="tag" data-en="☠ Supreme Necromancer">☠ Nigromante Supremo</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span><span class="tag trick" data-en="Revives">Revive</span></div></div></div><div class="station reveal"><div class="art"><img class="bg" src="assets/ch_espejos.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_mirrorQueen.webp" alt="" loading="lazy" /></div><div class="node"><b>V</b></div><div class="text"><div class="kicker"><span data-en="Chapter V · Stages 201–250">Capítulo V · Etapas 201–250</span></div><h3 data-en="Palace of Mirrors">Palacio de los Espejos</h3><p class="lands" data-en="Aurora Glacier · Carnivorous Garden · Enchanted Toy Factory · Infinite Library · Palace of Mirrors">Glaciar de las Auroras · Jardín Carnívoro · Fábrica de Juguetes Encantados · Biblioteca Infinita · Palacio de los Espejos</p><div class="tags"><span class="tag" data-en="☠ Queen of Mirrors">☠ Reina de los Espejos</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span><span class="tag trick" data-en="Shield">Escudo</span></div></div></div><div class="station reveal flip"><div class="art"><img class="bg" src="assets/ch_ciudadela.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_firstVampire.webp" alt="" loading="lazy" /></div><div class="node"><b>VI</b></div><div class="text"><div class="kicker"><span data-en="Chapter VI · Stages 251–300">Capítulo VI · Etapas 251–300</span></div><h3 data-en="Citadel of the Ancient Vampires">Ciudadela de los Vampiros Antiguos</h3><p class="lands" data-en="Thunder Canyon · Giant Hive · Petrified Forest · Turtle Archipelago · Citadel of the Ancient Vampires">Desfiladero del Trueno · Colmena Gigante · Bosque Petrificado · Archipiélago de las Tortugas · Ciudadela de los Vampiros Antiguos</p><div class="tags"><span class="tag" data-en="☠ The First Vampire">☠ El Primer Vampiro</span><span class="tag trick" data-en="Life steal">Roba vida</span><span class="tag trick" data-en="Summons minions">Invoca refuerzos</span></div></div></div><div class="station reveal"><div class="art"><img class="bg" src="assets/ch_tormentas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_stormKing.webp" alt="" loading="lazy" /></div><div class="node"><b>VII</b></div><div class="text"><div class="kicker"><span data-en="Chapter VII · Stages 301–350">Capítulo VII · Etapas 301–350</span></div><h3 data-en="Throne of Storms">Trono de las Tormentas</h3><p class="lands" data-en="Dinosaur Valley · Living Labyrinth · Circus of Shadows · Comet Nebula · Throne of Storms">Valle de los Dinosaurios · Laberinto Viviente · Circo de las Sombras · Nebulosa de los Cometas · Trono de las Tormentas</p><div class="tags"><span class="tag" data-en="☠ Storm King">☠ Rey Tormenta</span><span class="tag trick" data-en="Stuns">Aturde</span><span class="tag trick" data-en="Burns">Quema</span></div></div></div></div>
+          <div class="finale reveal"><img class="bg" src="assets/ch_oscuridad.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_darkGarlic.webp" alt="" loading="lazy" /><div class="copy"><div class="kicker"><span data-en="Chapter VIII · Stage 400">Capítulo VIII · Etapa 400</span></div><h3 data-en="The Dark Garlic awaits">El Ajo Oscuro te espera</h3><p data-en="Your great rival. Beat it and the world starts again: Nightmare, Inferno, Eclipse… every lap with smarter bosses.">Tu gran rival. Véncelo y el mundo vuelve a empezar: Pesadilla, Infierno, Eclipse… cada vuelta con jefes más listos.</p><div class="buttons"><a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.garliclegends.idlerpg" target="_blank" rel="noopener"><span data-en="Start your journey · Free">Empieza tu viaje · Gratis</span></a></div></div></div>
+        </div>
+      </section>
+
+      <section id="trailer">
+        <div class="wrap">
+          <div class="center">
+            <div class="kicker reveal" data-en="See it in action">Míralo en acción</div>
+            <h2 class="reveal" data-en="Trailer and screenshots">Tráiler y capturas</h2>
+          </div>
+          <div class="watch-grid reveal" style="margin-top: 36px">
+            <div class="video">
+              <video controls playsinline preload="none" src="assets/trailer-es.mp4" data-src-es="assets/trailer-es.mp4" data-src-en="assets/trailer-en.mp4"
+                poster="assets/trailer-poster-es.jpg" data-poster-es="assets/trailer-poster-es.jpg" data-poster-en="assets/trailer-poster-en.jpg"></video>
+            </div>
+            <div class="carousel">
+              <button class="arrow prev" type="button" aria-label="Anterior">‹</button>
+              <div class="shots" id="shotList"><img src="assets/shot_es_01.webp" data-src-es="assets/shot_es_01.webp" data-src-en="assets/shot_en_01.webp" alt="" loading="lazy" /><img src="assets/shot_es_02.webp" data-src-es="assets/shot_es_02.webp" data-src-en="assets/shot_en_02.webp" alt="" loading="lazy" /><img src="assets/shot_es_03.webp" data-src-es="assets/shot_es_03.webp" data-src-en="assets/shot_en_03.webp" alt="" loading="lazy" /><img src="assets/shot_es_04.webp" data-src-es="assets/shot_es_04.webp" data-src-en="assets/shot_en_04.webp" alt="" loading="lazy" /><img src="assets/shot_es_05.webp" data-src-es="assets/shot_es_05.webp" data-src-en="assets/shot_en_05.webp" alt="" loading="lazy" /><img src="assets/shot_es_06.webp" data-src-es="assets/shot_es_06.webp" data-src-en="assets/shot_en_06.webp" alt="" loading="lazy" /><img src="assets/shot_es_07.webp" data-src-es="assets/shot_es_07.webp" data-src-en="assets/shot_en_07.webp" alt="" loading="lazy" /><img src="assets/shot_es_08.webp" data-src-es="assets/shot_es_08.webp" data-src-en="assets/shot_en_08.webp" alt="" loading="lazy" /></div>
+              <button class="arrow next" type="button" aria-label="Siguiente">›</button>
+            </div>
           </div>
         </div>
       </section>
 
-      <section id="features">
+      <section class="journey" id="heroes">
         <div class="wrap">
-          <h2 class="reveal" data-en="Why you'll love it">Por qué te va a encantar</h2>
-          <div class="divider"></div>
-          <p class="lead reveal" data-en="An idle RPG you can play in short sessions: your garlic keeps fighting even when you're away.">
-            Un RPG idle para jugar a ratos: tu ajo sigue luchando aunque no estés.
-          </p>
-          <div class="features"><div class="card feature reveal"><img src="assets/f_garlic_plant.webp" alt="" loading="lazy" /><h3 data-en="Pull magic garlic">Arranca ajos mágicos</h3><p data-en="Every garlic from the Garden drops a piece of gear: 15 rarities, from Common to Absolute. Upgrade the Garden for better loot.">Cada ajo del Huerto trae una pieza de equipo: 15 rarezas, de Común a Absoluta. Mejora el Huerto para que salgan mejores.</p></div><div class="card feature reveal"><img src="assets/f_enemy_count.webp" alt="" loading="lazy" /><h3 data-en="Automatic battles">Combate automático</h3><p data-en="Your garlic fights bats, zombies and werewolves on its own, plus bosses with their own tricks. Even while you sleep!">Tu ajo pelea solo contra murciélagos, zombis y hombres lobo, y contra jefes con trucos propios. ¡También mientras duermes!</p></div><div class="card feature reveal"><img src="assets/f_hero_warrior_4.webp" alt="" loading="lazy" /><h3 data-en="Classes and evolutions">Clases y evoluciones</h3><p data-en="Warrior (the wall), Black Garlic (the cannon), Archer (the critical) or Holy Garlic (the immortal). At level 100 each class splits into 3 unique subclasses, 12 in all, that evolve up to level 500.">Guerrero (el muro), Ajo Negro (el cañón), Arquero (el crítico) o Ajo Sagrado (el inmortal). En el nivel 100 cada clase se divide en 3 subclases únicas, 12 en total, que evolucionan hasta el nivel 500.</p></div><div class="card feature reveal"><img src="assets/f_pet_saffron.webp" alt="" loading="lazy" /><h3 data-en="Pets and skills">Mascotas y habilidades</h3><p data-en="75 pets that fight by your side, each from its own family, and 75 skills to cast in battle, across 15 rarities.">75 mascotas que luchan a tu lado, cada una de su familia, y 75 habilidades que lanzas en combate, de 15 rarezas.</p></div><div class="card feature reveal"><img src="assets/f_icon_tower.webp" alt="" loading="lazy" /><h3 data-en="Adventures">Aventuras</h3><p data-en="4 dungeons, the Count’s Tower, the Mine, 18 mounts, 24 legendary relics, the Altar of Wishes and seasonal events.">4 mazmorras, la Torre del Conde, la Mina, 18 monturas, 24 reliquias legendarias, el Altar de los Deseos y eventos de temporada.</p></div><div class="card feature reveal"><img src="assets/f_icon_clan.webp" alt="" loading="lazy" /><h3 data-en="Clans, friends and Arena">Clanes, amigos y Arena</h3><p data-en="Weekly leagues with divisions, an Arena against real players, Clan Wars and a daily clan boss. Plus friends and chat.">Ligas semanales con divisiones, Arena contra jugadores reales, Guerra de clanes y jefe de clan cada día. Y amigos y chat.</p></div></div>
-        </div>
-      </section>
-
-      <section class="alt" id="shots">
-        <div class="wrap">
-          <h2 class="reveal" data-en="Screenshots">Capturas</h2>
-          <div class="divider"></div>
-          <div class="carousel reveal">
-            <button class="arrow prev" type="button" aria-label="Anterior">‹</button>
-            <div class="shots" id="shotList"><img src="assets/shot_es_01.webp" data-src-es="assets/shot_es_01.webp" data-src-en="assets/shot_en_01.webp" alt="" loading="lazy" /><img src="assets/shot_es_02.webp" data-src-es="assets/shot_es_02.webp" data-src-en="assets/shot_en_02.webp" alt="" loading="lazy" /><img src="assets/shot_es_03.webp" data-src-es="assets/shot_es_03.webp" data-src-en="assets/shot_en_03.webp" alt="" loading="lazy" /><img src="assets/shot_es_04.webp" data-src-es="assets/shot_es_04.webp" data-src-en="assets/shot_en_04.webp" alt="" loading="lazy" /><img src="assets/shot_es_05.webp" data-src-es="assets/shot_es_05.webp" data-src-en="assets/shot_en_05.webp" alt="" loading="lazy" /><img src="assets/shot_es_06.webp" data-src-es="assets/shot_es_06.webp" data-src-en="assets/shot_en_06.webp" alt="" loading="lazy" /><img src="assets/shot_es_07.webp" data-src-es="assets/shot_es_07.webp" data-src-en="assets/shot_en_07.webp" alt="" loading="lazy" /><img src="assets/shot_es_08.webp" data-src-es="assets/shot_es_08.webp" data-src-en="assets/shot_en_08.webp" alt="" loading="lazy" /></div>
-            <button class="arrow next" type="button" aria-label="Siguiente">›</button>
+          <div class="center">
+            <div class="kicker reveal" data-en="Your hero">Tu héroe</div>
+            <h2 class="reveal" data-en="Four classes, twelve paths">Cuatro clases, doce caminos</h2>
+            <p class="lead reveal" data-en="At level 15 choose your class, evolve at levels 35 and 60, and at level 100 pick one of its 3 subclasses, which keeps evolving up to level 500.">En el nivel 15 eliges tu clase, evolucionas en los niveles 35 y 60 y en el nivel 100 eliges una de sus 3 subclases, que sigue evolucionando hasta el nivel 500.</p>
           </div>
-        </div>
-      </section>
-
-      <section id="world">
-        <div class="wrap">
-          <h2 class="reveal" data-en="A world of legends">Un mundo de leyenda</h2>
-          <div class="divider"></div>
-          <p class="lead reveal" data-en="Forty lands in eight chapters, each with its own boss. From the Vampire Count to the Dark Garlic, the hero's great rival.">
-            Cuarenta tierras en ocho capítulos, cada una con su jefe. Del Conde Vampiro al Ajo Oscuro, el gran rival del ajo.
-          </p>
-          <div class="zones"><div class="zone reveal"><img class="bg" src="assets/zone_huerta.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_bigBat.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 1–10">Etapas 1–10</span></div><h3 data-en="Enchanted Forest">Bosque Encantado</h3><div class="bossname">☠ <span data-en="Giant Bat">Murcielagón</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_molinos.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_millerZombie.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 11–20">Etapas 11–20</span></div><h3 data-en="Golden Desert">Desierto Dorado</h3><div class="bossname">☠ <span data-en="Pharaoh Mummy">Momia Faraona</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_pueblo.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_belfryVampire.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 21–30">Etapas 21–30</span></div><h3 data-en="Lost Jungle">Jungla Perdida</h3><div class="bossname">☠ <span data-en="Ruins Vampiress">Vampiresa de las Ruinas</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_bosque.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_greatWolf.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 31–40">Etapas 31–40</span></div><h3 data-en="Frozen Peaks">Montañas Heladas</h3><div class="bossname">☠ <span data-en="Great Howling Wolf">Gran Lobo Aullador</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_castillo.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_countVampire.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 41–50">Etapas 41–50</span></div><h3 data-en="The Count&#x27;s Castle">Castillo del Conde</h3><div class="bossname">☠ <span data-en="Vampire Count">Conde Vampiro</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_pantano.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_swampWitch.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 51–60">Etapas 51–60</span></div><h3 data-en="Misty Swamp">Pantano Brumoso</h3><div class="bossname">☠ <span data-en="Swamp Witch">Bruja del Pantano</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_islas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_skullCaptain.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 61–70">Etapas 61–70</span></div><h3 data-en="Ghost Ship Isles">Islas del Barco Fantasma</h3><div class="bossname">☠ <span data-en="Captain Skull">Capitán Calavera</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_volcan.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_magmaDragon.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 71–80">Etapas 71–80</span></div><h3 data-en="Blazing Volcano">Volcán Ardiente</h3><div class="bossname">☠ <span data-en="Magma Dragon">Dragón de Magma</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_nubes.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_colossalGargoyle.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 81–90">Etapas 81–90</span></div><h3 data-en="City in the Clouds">Ciudad en las Nubes</h3><div class="bossname">☠ <span data-en="Colossal Gargoyle">Gárgola Colosal</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_luna.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_nightQueen.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 91–100">Etapas 91–100</span></div><h3 data-en="Black Moon Kingdom">Reino de la Luna Negra</h3><div class="bossname">☠ <span data-en="Queen of the Night">Reina de la Noche</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_cristal.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_crystalSphinx.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 101–110">Etapas 101–110</span></div><h3 data-en="Crystal Desert">Desierto de Cristal</h3><div class="bossname">☠ <span data-en="Crystal Sphinx">Esfinge de Cristal</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_hongos.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_mushroomKing.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 111–120">Etapas 111–120</span></div><h3 data-en="Giant Mushroom Jungle">Selva de Hongos Gigantes</h3><div class="bossname">☠ <span data-en="Mushroom King">Rey Champiñón</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_abismo.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_kraken.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 121–130">Etapas 121–130</span></div><h3 data-en="Sea Abyss">Abismo Marino</h3><div class="bossname">☠ <span data-en="Abyss Kraken">Kraken del Abismo</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_relojes.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_clockTitan.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 131–140">Etapas 131–140</span></div><h3 data-en="Clockwork City">Ciudad de los Relojes</h3><div class="bossname">☠ <span data-en="Clockwork Titan">Titán de Relojería</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_eclipse.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_eclipseLord.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 141–150">Etapas 141–150</span></div><h3 data-en="Eclipse Kingdom">Reino del Eclipse</h3><div class="bossname">☠ <span data-en="Lord of the Eclipse">Señor del Eclipse</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_gigantes.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_mossGiant.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 151–160">Etapas 151–160</span></div><h3 data-en="Meadow of the Sleeping Giants">Pradera de los Gigantes Dormidos</h3><div class="bossname">☠ <span data-en="Mossy Giant">Gigante Musgoso</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_cantor.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_crystalWorm.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 161–170">Etapas 161–170</span></div><h3 data-en="Singing Crystal Caves">Cuevas de Cristal Cantor</h3><div class="bossname">☠ <span data-en="Crystal Worm">Gusano de Cristal</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_luciernagas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_frogKing.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 171–180">Etapas 171–180</span></div><h3 data-en="Firefly Marsh">Ciénaga de las Luciérnagas</h3><div class="bossname">☠ <span data-en="Sorcerer Frog King">Rana Rey Hechicera</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_catacumbas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_skeletonKing.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 181–190">Etapas 181–190</span></div><h3 data-en="Forgotten Catacombs">Catacumbas Olvidadas</h3><div class="bossname">☠ <span data-en="Skeleton King">Rey Esqueleto</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_nigromante.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_archNecromancer.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 191–200">Etapas 191–200</span></div><h3 data-en="Necromancer&#x27;s Tower">Torre del Nigromante</h3><div class="bossname">☠ <span data-en="Supreme Necromancer">Nigromante Supremo</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_glaciar.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_auroraYeti.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 201–210">Etapas 201–210</span></div><h3 data-en="Aurora Glacier">Glaciar de las Auroras</h3><div class="bossname">☠ <span data-en="Aurora Yeti">Yeti de la Aurora</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_carnivoro.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_devourerPlant.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 211–220">Etapas 211–220</span></div><h3 data-en="Carnivorous Garden">Jardín Carnívoro</h3><div class="bossname">☠ <span data-en="Devourer Plant">Planta Devoradora</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_juguetes.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_windupClown.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 221–230">Etapas 221–230</span></div><h3 data-en="Enchanted Toy Factory">Fábrica de Juguetes Encantados</h3><div class="bossname">☠ <span data-en="Wind-up Clown">Payaso de Cuerda</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_biblioteca.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_livingGrimoire.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 231–240">Etapas 231–240</span></div><h3 data-en="Infinite Library">Biblioteca Infinita</h3><div class="bossname">☠ <span data-en="Living Grimoire">Grimorio Viviente</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_espejos.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_mirrorQueen.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 241–250">Etapas 241–250</span></div><h3 data-en="Palace of Mirrors">Palacio de los Espejos</h3><div class="bossname">☠ <span data-en="Queen of Mirrors">Reina de los Espejos</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_trueno.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_stormGriffin.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 251–260">Etapas 251–260</span></div><h3 data-en="Thunder Canyon">Desfiladero del Trueno</h3><div class="bossname">☠ <span data-en="Storm Griffin">Grifo de la Tormenta</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_colmena.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_waspQueen.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 261–270">Etapas 261–270</span></div><h3 data-en="Giant Hive">Colmena Gigante</h3><div class="bossname">☠ <span data-en="Wasp Queen">Reina Avispa</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_petrificado.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_basilisk.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 271–280">Etapas 271–280</span></div><h3 data-en="Petrified Forest">Bosque Petrificado</h3><div class="bossname">☠ <span data-en="Basilisk">Basilisco</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_tortugas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_islandTurtle.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 281–290">Etapas 281–290</span></div><h3 data-en="Turtle Archipelago">Archipiélago de las Tortugas</h3><div class="bossname">☠ <span data-en="Island Turtle">Tortuga Isla</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_ciudadela.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_firstVampire.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 291–300">Etapas 291–300</span></div><h3 data-en="Citadel of the Ancient Vampires">Ciudadela de los Vampiros Antiguos</h3><div class="bossname">☠ <span data-en="the First Vampire">el Primer Vampiro</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_dinosaurios.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_tyrantRex.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 301–310">Etapas 301–310</span></div><h3 data-en="Dinosaur Valley">Valle de los Dinosaurios</h3><div class="bossname">☠ <span data-en="Tyrant King Rex">Rey Tiranosaurio</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_laberinto.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_mazeGuardian.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 311–320">Etapas 311–320</span></div><h3 data-en="Living Labyrinth">Laberinto Viviente</h3><div class="bossname">☠ <span data-en="Labyrinth Guardian">Guardián del Laberinto</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_circo.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_ringmaster.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 321–330">Etapas 321–330</span></div><h3 data-en="Circus of Shadows">Circo de las Sombras</h3><div class="bossname">☠ <span data-en="Ringmaster">Maestro de Ceremonias</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_nebulosa.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_starDevourer.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 331–340">Etapas 331–340</span></div><h3 data-en="Comet Nebula">Nebulosa de los Cometas</h3><div class="bossname">☠ <span data-en="Star Devourer">Devorador de Estrellas</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_tormentas.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_stormKing.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 341–350">Etapas 341–350</span></div><h3 data-en="Throne of Storms">Trono de las Tormentas</h3><div class="bossname">☠ <span data-en="Storm King">Rey Tormenta</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_toxica.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_toxicHydra.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 351–360">Etapas 351–360</span></div><h3 data-en="Toxic Jungle">Selva Tóxica</h3><div class="bossname">☠ <span data-en="Toxic Hydra">Hidra Tóxica</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_dragones.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_elderDragon.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 361–370">Etapas 361–370</span></div><h3 data-en="Dragon Mountain">Montaña de los Dragones</h3><div class="bossname">☠ <span data-en="Elder Dragon">Dragón Anciano</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_huesos.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_scorpionKing.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 371–380">Etapas 371–380</span></div><h3 data-en="Desert of Bones">Desierto de Huesos</h3><div class="bossname">☠ <span data-en="Scorpion King">Escorpión Rey</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_puerta.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_gateGuardian.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 381–390">Etapas 381–390</span></div><h3 data-en="Gate of the Abyss">Puerta del Abismo</h3><div class="bossname">☠ <span data-en="Gate Guardian">Guardián de la Puerta</span></div></div></div><div class="zone reveal"><img class="bg" src="assets/zone_oscuridad.webp" alt="" loading="lazy" /><img class="boss" src="assets/boss_darkGarlic.webp" alt="" loading="lazy" /><div class="info"><div class="num"><span data-en="Stages 391–400">Etapas 391–400</span></div><h3 data-en="Heart of Darkness">Corazón de la Oscuridad</h3><div class="bossname">☠ <span data-en="the Dark Garlic">el Ajo Oscuro</span></div></div></div></div>
-          <p class="note reveal" data-en="After stage 400 the world starts again, tougher every lap: the adventure never ends!">
-            Tras la etapa 400 el mundo vuelve a empezar, cada vuelta más difícil: ¡la aventura no acaba nunca!
-          </p>
-        </div>
-      </section>
-
-      <section class="alt" id="heroes">
-        <div class="wrap">
-          <h2 class="reveal" data-en="Evolve your garlic">Evoluciona a tu ajo</h2>
-          <div class="divider"></div>
-          <p class="lead reveal" data-en="At level 15 choose your class, evolve at levels 35 and 60, and at level 100 pick one of its 3 subclasses, which keeps evolving up to level 500.">
-            En el nivel 15 eliges tu clase, evolucionas en los niveles 35 y 60 y en el nivel 100 eliges una de sus 3 subclases, que sigue evolucionando hasta el nivel 500.
-          </p>
           <div class="classes"><div class="card class reveal"><div><h3 data-en="Warrior Clove">Diente Guerrero</h3><div class="role" data-en="The wall · huge health and defense, heals on hit">El muro · mucha vida y defensa, se cura al golpear</div></div><div class="forms"><div class="form"><img src="assets/form_warrior_1.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 15</span><span><span data-en="Warrior Clove">Diente Guerrero</span></span></div><div class="form"><img src="assets/form_warrior_2.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 35</span><span><span data-en="Warrior Bulb">Cabeza Guerrera</span></span></div><div class="form"><img src="assets/form_warrior_3.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 60</span><span><span data-en="Battle Braid">Ristra de Batalla</span></span></div><div class="form sub"><img src="assets/sub_colossus.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Iron Colossus">Coloso de Hierro</span></span></div><div class="form sub"><img src="assets/sub_berserker.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Crimson Berserker">Berserker Carmesí</span></span></div><div class="form sub"><img src="assets/sub_guardian.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Bastion Guardian">Guardián del Bastión</span></span></div></div></div><div class="card class reveal"><div><h3 data-en="Black Garlic">Ajo Negro</h3><div class="role" data-en="The cannon · massive damage, especially to bosses">El cañón · muchísimo daño, sobre todo a los jefes</div></div><div class="forms"><div class="form"><img src="assets/form_mage_1.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 15</span><span><span data-en="Black Garlic">Ajo Negro</span></span></div><div class="form"><img src="assets/form_mage_2.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 35</span><span><span data-en="Sorcerer Bulb">Cabeza Hechicera</span></span></div><div class="form"><img src="assets/form_mage_3.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 60</span><span><span data-en="Dark Braid">Ristra Oscura</span></span></div><div class="form sub"><img src="assets/sub_necromancer.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Necromancer">Nigromante</span></span></div><div class="form sub"><img src="assets/sub_voidmage.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Void Sorcerer">Hechicero del Vacío</span></span></div><div class="form sub"><img src="assets/sub_warlock.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Curse Warlock">Brujo de la Maldición</span></span></div></div></div><div class="card class reveal"><div><h3 data-en="Sprout Archer">Ajete Arquero</h3><div class="role" data-en="The critical · frequent, devastating critical hits">El crítico · golpes críticos muy frecuentes y devastadores</div></div><div class="forms"><div class="form"><img src="assets/form_archer_1.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 15</span><span><span data-en="Sprout Archer">Ajete Arquero</span></span></div><div class="form"><img src="assets/form_archer_2.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 35</span><span><span data-en="Marksman Bulb">Cabeza Tiradora</span></span></div><div class="form"><img src="assets/form_archer_3.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 60</span><span><span data-en="Hunter Braid">Ristra Cazadora</span></span></div><div class="form sub"><img src="assets/sub_sniper.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Sharpshooter">Francotirador</span></span></div><div class="form sub"><img src="assets/sub_stormarcher.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Arrow Storm">Tormenta de Flechas</span></span></div><div class="form sub"><img src="assets/sub_hunter.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Wild Hunter">Cazador Salvaje</span></span></div></div></div><div class="card class reveal"><div><h3 data-en="Holy Garlic">Ajo Sagrado</h3><div class="role" data-en="The immortal · regenerates and dodges">El inmortal · se regenera y esquiva</div></div><div class="forms"><div class="form"><img src="assets/form_holy_1.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 15</span><span><span data-en="Holy Garlic">Ajo Sagrado</span></span></div><div class="form"><img src="assets/form_holy_2.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 35</span><span><span data-en="Blessed Head">Cabeza Bendita</span></span></div><div class="form"><img src="assets/form_holy_3.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 60</span><span><span data-en="Sacred Braid">Ristra Sagrada</span></span></div><div class="form sub"><img src="assets/sub_dawnangel.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Dawn Angel">Ángel del Alba</span></span></div><div class="form sub"><img src="assets/sub_lightpriest.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Priest of Light">Sacerdote de la Luz</span></span></div><div class="form sub"><img src="assets/sub_judge.webp" alt="" loading="lazy" /><span class="lv"><span data-en="Lv.">Nv.</span> 500</span><span><span data-en="Celestial Judge">Juez Celestial</span></span></div></div></div></div>
-          <h3 class="sub reveal" data-en="Pets that fight by your side">Mascotas que luchan a tu lado</h3>
-          <div class="pets reveal"><div class="pet"><img src="assets/pet_pumpkin.webp" alt="" loading="lazy" /><span data-en="Lantern Pumpkin">Calabaza Farolillo</span></div><div class="pet"><img src="assets/pet_chili.webp" alt="" loading="lazy" /><span data-en="Inferno Chili">Guindilla Infernal</span></div><div class="pet"><img src="assets/pet_melon.webp" alt="" loading="lazy" /><span data-en="Royal Melon">Melón Real</span></div><div class="pet"><img src="assets/pet_saffron.webp" alt="" loading="lazy" /><span data-en="Saffron Flower">Flor de Azafrán</span></div><div class="pet"><img src="assets/pet_mushroomKing.webp" alt="" loading="lazy" /><span data-en="Mushroom King">Champiñón Rey</span></div><div class="pet"><img src="assets/pet_moonPumpkin.webp" alt="" loading="lazy" /><span data-en="Moon Pumpkin">Calabaza Lunar</span></div><div class="pet"><img src="assets/pet_starOnion.webp" alt="" loading="lazy" /><span data-en="Star Onion">Cebolla Estelar</span></div><div class="pet"><img src="assets/pet_ancientOlive.webp" alt="" loading="lazy" /><span data-en="Ancient Olive Tree">Olivo Milenario</span></div></div>
         </div>
       </section>
 
-      <section id="news">
+      <section id="todo">
         <div class="wrap">
-          <h2 class="reveal" data-en="Latest news">Novedades</h2>
-          <div class="divider"></div>
+          <div class="center">
+            <div class="kicker reveal" data-en="And much more">Y mucho más</div>
+            <h2 class="reveal" data-en="Everything waiting for you">Todo lo que te espera</h2>
+          </div>
+          <div class="numbers reveal" style="margin-top: 36px"><div class="num"><img src="assets/n_icon_tab_pets.webp" alt="" loading="lazy" /><div><b>100</b><span data-en="pets that fight by your side, each from its own family">mascotas que luchan a tu lado, cada una de su familia</span></div></div><div class="num"><img src="assets/n_icon_tab_skills.webp" alt="" loading="lazy" /><div><b>100</b><span data-en="skills to cast in battle">habilidades que lanzas en combate</span></div></div><div class="num"><img src="assets/n_mount_phoenix.webp" alt="" loading="lazy" /><div><b>27</b><span data-en="mounts you can awaken up to ★20">monturas que puedes despertar hasta ★20</span></div></div><div class="num"><img src="assets/n_icon_relic_chest.webp" alt="" loading="lazy" /><div><b>36</b><span data-en="legendary relics in sets with special powers">reliquias legendarias en conjuntos con poderes</span></div></div><div class="num"><img src="assets/n_icon_tower.webp" alt="" loading="lazy" /><div><b>4</b><span data-en="dungeons, plus the Count’s Tower and the Mine">mazmorras, más la Torre del Conde y la Mina</span></div></div><div class="num"><img src="assets/n_icon_arena.webp" alt="" loading="lazy" /><div><b>PvP</b><span data-en="Arena against real players and weekly leagues">Arena contra jugadores reales y ligas semanales</span></div></div><div class="num"><img src="assets/n_icon_clan.webp" alt="" loading="lazy" /><div><b>44</b><span data-en="players max per clan, with a daily boss and Clan Wars">jugadores como máximo por clan, con jefe diario y Guerra de clanes</span></div></div><div class="num"><img src="assets/n_icon_chat.webp" alt="" loading="lazy" /><div><b>9</b><span data-en="languages, with chat and a translator to talk to everyone">idiomas, con chat y traductor para hablar con todos</span></div></div></div>
+        </div>
+      </section>
+
+      <section class="journey" id="news">
+        <div class="wrap">
+          <h2 class="center reveal" data-en="Latest news">Novedades</h2>
+          <p class="lead center reveal" data-en="We update the game every week.">Actualizamos el juego cada semana.</p>
           <div class="news"><div class="card reveal"><p class="ver"><span data-en="Version">Versión</span> 1.50.0</p><div class="date" data-en="December 13, 2026">13 de diciembre de 2026</div><ul data-lang="es"><li>⚔️ Arena renovada: cada rival, una vez al día (la venganza no cuenta)</li><li>🎯 Cada rival enseña tu probabilidad de ganar contra su copia (y la lupa abre su perfil)</li><li>🎁 Premio también al perder, y premio diario a las 21:00 para todos los que luchen</li><li>🔁 La venganza, si la ganas, te devuelve la mitad de los puntos que te quitaron</li><li>🛡️ Tus 10 primeros combates de Arena son de colocación: perder no te quita puntos</li><li>🍀 Mortero e Invernadero: cada 1.000 tiradas sin nada nuevo, la siguiente es seguro una que te falta</li><li>🔎 La ventana dice cuántas te faltan y qué pide la siguiente rareza</li><li>📊 La Liga cuenta las etapas según tu altura (×1, ×1,25 o ×1,6, recalculado cada lunes): los que van más arriba ya no salen perdiendo</li><li>🚫 Filtro de nombres más completo</li></ul><ul data-lang="en"><li>⚔️ Arena revamped: each rival once per day (revenge doesn&#x27;t count)</li><li>🎯 Each rival shows your real chance to win against their copy (the magnifier opens their profile)</li><li>🎁 A reward even when you lose, and a daily reward at 21:00 for everyone who fought</li><li>🔁 Winning a revenge gives you back half the points you lost</li><li>🛡️ Your first 10 Arena fights are placement fights: losing costs no points</li><li>🍀 Mortar and Greenhouse: every 1,000 pulls with nothing new, the next one is guaranteed to be one you&#x27;re missing</li><li>🔎 The window shows how many you&#x27;re missing and what the next rarity needs</li><li>📊 The League now scores stages by how high you are (×1, ×1.25 or ×1.6, recalculated every Monday): high-stage players no longer lose out</li><li>🚫 Better name filter</li></ul></div><div class="card reveal"><p class="ver"><span data-en="Version">Versión</span> 1.47.0</p><div class="date" data-en="December 11, 2026">11 de diciembre de 2026</div><ul data-lang="es"><li>🌍 Desde el lunes 14 de diciembre, la Liga y la Arena son de todos los servidores juntos: más rivales en cada división (el chat, los clanes y el Asedio siguen igual)</li><li>🛡️ En la Liga de Bronce ya no baja nadie</li><li>🎯 Metas de la semana en la Liga (10, 25 y 50 etapas) y en la Arena (10, 20 y 30 combates), con premios para todos cada lunes</li><li>🎫 Tarjeta mensual: 2 usos más al día de Acelerar combate ×2, sin anuncio</li><li>🔗 12 Vínculos nuevos y 3 conjuntos de Reliquias más (Luna Negra, Eclipse y Ajo Oscuro)</li><li>🌱 La regadera del Huerto enseña las próximas rarezas y lo que pide cada una</li><li>🎁 Ofertas nuevas al llegar a las etapas 400, 700, 2000 y 2500, a las estrellas del Huerto y a la subclase</li><li>🔔 Aviso antes de que se acabe tu tarjeta mensual o semanal (se puede quitar en Ajustes → Avisos)</li><li>🖼️ Pantalla de inicio nueva, con consejos y noticias</li></ul><ul data-lang="en"><li>🌍 From Monday 14 December, the League and the Arena include all servers together: more rivals in every division (chat, clans and Siege stay the same)</li><li>🛡️ Nobody drops down in the Bronze League any more</li><li>🎯 Weekly goals in the League (10, 25 and 50 stages) and the Arena (10, 20 and 30 fights), with rewards for everyone every Monday</li><li>🎫 Monthly Card: 2 more daily uses of Battle Speed ×2, no ad needed</li><li>🔗 12 new Bonds and 3 more Relic sets (Black Moon, Eclipse and Dark Garlic)</li><li>🌱 The Garden watering can shows the upcoming rarities and what each one needs</li><li>🎁 New offers when you reach stages 400, 700, 2000 and 2500, Garden stars and your subclass</li><li>🔔 A reminder before your Monthly or Weekly Card runs out (you can turn it off in Settings → Notifications)</li><li>🖼️ New title screen, with tips and news</li></ul></div><div class="card reveal"><p class="ver"><span data-en="Version">Versión</span> 1.44.2</p><div class="date" data-en="December 9, 2026">9 de diciembre de 2026</div><ul data-lang="es"><li>⭐ Estrellas del Huerto mucho más rápidas: las 10 en unos 15 días (antes 64). La que tengas en marcha se acorta sola</li><li>⚔️ Arena, Guerra de clanes, Asedio y Campeonato: los duelos ya no se deciden al primer golpe. Duran unos 12 s y la vida y la defensa cuentan tanto como el ataque</li></ul><ul data-lang="en"><li>⭐ Much faster Garden stars: all 10 in about 15 days (was 64). The one in progress gets shorter on its own</li><li>⚔️ Arena, Clan War, Siege and Championship: duels are no longer decided by the first hit. They last about 12 s and HP and defense count as much as attack</li></ul></div></div>
         </div>
       </section>
 
-      <section class="alt" id="faq">
+      <section id="faq">
         <div class="wrap">
-          <h2 class="reveal" data-en="Frequently asked questions">Preguntas frecuentes</h2>
-          <div class="divider"></div>
+          <h2 class="center reveal" data-en="Frequently asked questions" style="margin-bottom: 36px">Preguntas frecuentes</h2>
           <div class="faq"><details class="reveal"><summary data-en="Is it free?">¿Es gratis?</summary><p data-en="Yes. Everything can be earned by playing; paid items only speed things up. Rewarded ads are always optional.">Sí. Todo se puede conseguir jugando; lo de pago solo adelanta. Los anuncios con premio son siempre opcionales.</p></details><details class="reveal"><summary data-en="Where can I play?">¿Dónde puedo jugar?</summary><p data-en="On Android phones, from Google Play. There is no iPhone or browser version for now.">En móviles Android, desde Google Play. De momento no hay versión para iPhone ni para el navegador.</p></details><details class="reveal"><summary data-en="Is my progress saved? Can I move it to another phone?">¿Se guarda mi partida? ¿Puedo pasarla a otro móvil?</summary><p data-en="It saves automatically. Link your account in Settings → Game → Connect Google and sign in with it on the other phone.">Se guarda sola. Conecta tu cuenta en Ajustes → Partida → Conectar Google y entra con ella en el otro móvil.</p></details><details class="reveal"><summary data-en="Do I need the internet to play?">¿Necesito internet para jugar?</summary><p data-en="Yes: Garlic Legends is an online game and needs a connection (if it drops, the game pauses until it comes back). While you are away, your garlic keeps earning gold and Hoes, which you collect when you return.">Sí: Garlic Legends es un juego online y necesita conexión (si se corta, se pausa hasta que vuelva). Mientras no juegas, tu ajo sigue consiguiendo oro y Azadas, que recoges al volver.</p></details><details class="reveal"><summary data-en="Are there servers?">¿Hay servidores?</summary><p data-en="Yes: servers of 300 players with their own leaderboards, leagues, Arena and clans. When one fills up the next one opens, and you can have one save on each.">Sí: servidores de 300 jugadores con sus propias clasificaciones, ligas, Arena y clanes. Cuando uno se llena se abre el siguiente, y puedes tener una partida en cada uno.</p></details><details class="reveal"><summary data-en="Where do I get gift codes?">¿Dónde consigo códigos de regalo?</summary><p data-en="On our Discord: we post a new one every Monday. Redeem them in the game: Settings → Info → Redeem code.">En nuestro Discord: cada lunes publicamos uno nuevo. Se canjean en el juego: Ajustes → Información → Canjear código.</p></details><details class="reveal"><summary data-en="I found a bug, what should I do?">He encontrado un fallo, ¿qué hago?</summary><p data-en="Tell us in the bugs channel on Discord or from the game: Settings → Info → Send feedback.">Cuéntanoslo en el canal de fallos del Discord o desde el juego: Ajustes → Información → Enviar comentario.</p></details></div>
         </div>
       </section>
@@ -362,18 +408,23 @@
     </footer>
 
     <script>
+      var RARITIES = [{"id": "common", "es": "Común", "en": "Common", "color": "#c9c3cf", "img": "assets/w_common.webp"}, {"id": "rare", "es": "Rara", "en": "Rare", "color": "#7ccf5a", "img": "assets/w_rare.webp"}, {"id": "veryRare", "es": "Muy rara", "en": "Very rare", "color": "#4fa3ff", "img": "assets/w_veryRare.webp"}, {"id": "epic", "es": "Épica", "en": "Epic", "color": "#b35cff", "img": "assets/w_epic.webp"}, {"id": "legendary", "es": "Legendaria", "en": "Legendary", "color": "#ffb627", "img": "assets/w_legendary.webp"}, {"id": "mythic", "es": "Mítica", "en": "Mythic", "color": "#ff4d6d", "img": "assets/w_mythic.webp"}, {"id": "majestic", "es": "Majestuosa", "en": "Majestic", "color": "#3ff5e6", "img": "assets/w_majestic.webp"}, {"id": "celestial", "es": "Celestial", "en": "Celestial", "color": "#fff1a8", "img": "assets/w_celestial.webp"}, {"id": "eternal", "es": "Eterna", "en": "Eternal", "color": "#ff5ce1", "img": "assets/w_eternal.webp"}, {"id": "primordial", "es": "Primigenia", "en": "Primordial", "color": "#ffffff", "img": "assets/w_primordial.webp"}, {"id": "divine", "es": "Divina", "en": "Divine", "color": "#ffa8d8", "img": "assets/w_divine.webp"}, {"id": "astral", "es": "Astral", "en": "Astral", "color": "#5b6cff", "img": "assets/w_astral.webp"}, {"id": "cosmic", "es": "Cósmica", "en": "Cosmic", "color": "#b6ff3b", "img": "assets/w_cosmic.webp"}, {"id": "infinite", "es": "Infinita", "en": "Infinite", "color": "#ff6f4f", "img": "assets/w_infinite.webp"}, {"id": "absolute", "es": "Absoluta", "en": "Absolute", "color": "#ffd700", "img": "assets/w_absolute.webp"}, {"id": "transcendent", "es": "Trascendente", "en": "Transcendent", "color": "#c084ff", "img": "assets/w_transcendent.webp"}, {"id": "empyrean", "es": "Empírea", "en": "Empyrean", "color": "#4cc9ff", "img": "assets/w_empyrean.webp"}, {"id": "genesis", "es": "Génesis", "en": "Genesis", "color": "#5dff8a", "img": "assets/w_genesis.webp"}, {"id": "omega", "es": "Omega", "en": "Omega", "color": "#ff3355", "img": "assets/w_omega.webp"}, {"id": "supreme", "es": "Suprema", "en": "Supreme", "color": "#ff9a1f", "img": "assets/w_supreme.webp"}];
+      var LANG = 'es';
+
       // Idioma: el del navegador (español o inglés), se recuerda si se cambia
       (function () {
         var nodes = document.querySelectorAll('[data-en]');
         nodes.forEach(function (n) { n.setAttribute('data-es', n.textContent.trim()); });
         var shots = document.querySelectorAll('[data-src-en]');
         function setLang(lang) {
+          LANG = lang;
           document.documentElement.lang = lang;
           document.documentElement.className = 'lang-' + lang;
           nodes.forEach(function (n) { n.textContent = n.getAttribute('data-' + lang); });
           shots.forEach(function (img) { img.src = img.getAttribute('data-src-' + lang); });
           document.querySelectorAll('[data-poster-en]').forEach(function (v) { v.poster = v.getAttribute('data-poster-' + lang); });
           document.querySelectorAll('[data-set-lang]').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-set-lang') === lang); });
+          if (window.refreshPull) window.refreshPull();
           try { localStorage.setItem('gl-lang', lang); } catch (e) {}
         }
         var saved = null;
@@ -383,6 +434,57 @@
         document.querySelectorAll('[data-set-lang]').forEach(function (b) {
           b.addEventListener('click', function () { setLang(b.getAttribute('data-set-lang')); });
         });
+      })();
+
+      // Arranca un ajo: 3 intentos; el tercero trae «suerte de principiante» (Legendaria o mejor)
+      (function () {
+        var btn = document.getElementById('pullBtn'), plant = document.getElementById('plant'), loot = document.getElementById('loot');
+        var stage = document.getElementById('stage'), img = document.getElementById('lootImg'), nm = document.getElementById('lootName'), say = document.getElementById('lootSay');
+        var rungs = document.querySelectorAll('#ladder .rung');
+        var left = 3, last = -1, busy = false;
+        var T = {
+          es: { pull: '¡Arranca un ajo!', again: 'Otro ajo', out: 'Sigue en el juego', low: '¡Nada mal para empezar!', high: '¡Esto se merece una captura!', lucky: '¡Suerte de principiante!', none: 'Te has quedado sin ajos… en el juego, miles.' },
+          en: { pull: 'Pull a garlic!', again: 'Another one', out: 'Keep going in the game', low: 'Not bad for a start!', high: 'That deserves a screenshot!', lucky: 'Beginner’s luck!', none: 'Out of garlic… in the game, thousands.' }
+        };
+        function roll(minIdx) {
+          var w = [], tot = 0;
+          for (var i = 0; i < RARITIES.length; i++) { var x = i < minIdx ? 0 : Math.pow(0.7, i); w.push(x); tot += x; }
+          var r = Math.random() * tot;
+          for (var j = 0; j < w.length; j++) { r -= w[j]; if (r <= 0) return j; }
+          return RARITIES.length - 1;
+        }
+        window.refreshPull = function () {
+          var t = T[LANG] || T.es;
+          btn.textContent = left > 0 ? (left === 3 ? t.pull : t.again) + ' · ' + left : t.out;
+          if (last >= 0) {
+            var r = RARITIES[last];
+            nm.textContent = r[LANG] || r.es;
+            say.textContent = left === 0 ? t.none : (last >= 4 ? t.high : t.low);
+          }
+        };
+        btn.addEventListener('click', function () {
+          if (busy) return;
+          if (left <= 0) { window.open('https://play.google.com/store/apps/details?id=com.garliclegends.idlerpg', '_blank', 'noopener'); return; }
+          busy = true;
+          loot.classList.remove('on');
+          plant.style.visibility = 'visible';
+          plant.classList.remove('shake'); void plant.offsetWidth; plant.classList.add('shake');
+          setTimeout(function () {
+            left--;
+            last = roll(left === 0 ? 4 : 0);
+            var r = RARITIES[last];
+            stage.style.setProperty('--rc', r.color);
+            stage.classList.add('has');
+            img.src = r.img; img.alt = r[LANG] || r.es;
+            plant.style.visibility = 'hidden';
+            loot.classList.remove('on'); void loot.offsetWidth; loot.classList.add('on');
+            rungs.forEach(function (g, i) { g.classList.toggle('got', i === last); });
+            window.refreshPull();
+            if (left === 0 && last >= 4) say.textContent = (T[LANG] || T.es).lucky + ' ' + (T[LANG] || T.es).none;
+            busy = false;
+          }, 450);
+        });
+        window.refreshPull();
       })();
 
       // Cabecera sólida al bajar
@@ -406,8 +508,8 @@
       // Flechas del carrusel de capturas
       (function () {
         var list = document.getElementById('shotList');
-        document.querySelector('.arrow.prev').addEventListener('click', function () { list.scrollBy({ left: -280, behavior: 'smooth' }); });
-        document.querySelector('.arrow.next').addEventListener('click', function () { list.scrollBy({ left: 280, behavior: 'smooth' }); });
+        document.querySelector('.arrow.prev').addEventListener('click', function () { list.scrollBy({ left: -240, behavior: 'smooth' }); });
+        document.querySelector('.arrow.next').addEventListener('click', function () { list.scrollBy({ left: 240, behavior: 'smooth' }); });
       })();
     </script>
   </body>
