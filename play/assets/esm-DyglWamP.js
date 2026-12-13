@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-D8gIPQt-.js","./index-BGpgrqY3.js"])))=>i.map(i=>d[i]);
+import{s as e,t}from"./index-BGpgrqY3.js";var n=e(`AppReview`,{web:()=>t(()=>import(`./web-D8gIPQt-.js`).then(e=>new e.AppReviewWeb),__vite__mapDeps([0,1]),import.meta.url)});export{n as AppReview};
