@@ -1,2 +1,0 @@
-const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-hyh7nkNr.js","./index-ByM5WZVX.js"])))=>i.map(i=>d[i]);
-import{s as e,t}from"./index-ByM5WZVX.js";var n=e(`FirebaseCrashlytics`,{web:()=>t(()=>import(`./web-hyh7nkNr.js`).then(e=>new e.FirebaseCrashlyticsWeb),__vite__mapDeps([0,1]),import.meta.url)});export{n as FirebaseCrashlytics};
