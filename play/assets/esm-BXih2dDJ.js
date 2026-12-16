@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-C9ot1lq_.js","./index-D17dGbnZ.js","./index.esm-zIahBD9v.js","./index.esm-D99lzpzX.js","./index.esm-ChT4ARAY.js"])))=>i.map(i=>d[i]);
+import{s as e,t}from"./index-D17dGbnZ.js";var n=e(`FirebaseAppCheck`,{web:()=>t(()=>import(`./web-C9ot1lq_.js`).then(e=>new e.FirebaseAppCheckWeb),__vite__mapDeps([0,1,2,3,4]),import.meta.url)});export{n as FirebaseAppCheck};
